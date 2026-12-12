@@ -41,6 +41,9 @@
   .meta { font-size: 0.78rem; color: #8b98a5; }
   .gas { color: #ffd400; font-size: 0.78rem; margin-top: 4px; }
   .notes { font-size: 0.82rem; margin-top: 6px; color: #cfd9de; line-height: 1.4; }
+  .details { display: none; font-size: 0.82rem; margin-top: 6px; color: #cfd9de; line-height: 1.4; }
+  .day.show-details .notes { display: none; }
+  .day.show-details .details { display: block; }
   .popup-img { width: 100%; max-width: 240px; border-radius: 8px; margin: 8px 0; }
   .toggle-btn { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; background: #1d9bf0; color: white; border: none; border-radius: 24px; padding: 12px 24px; font-size: 1rem; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.4); cursor: pointer; }
   @media (min-width: 768px) {
@@ -147,7 +150,7 @@ const sidebar = document.getElementById('sidebar');
 stops.forEach((s, i) => {
   const div = document.createElement('div');
   div.className = 'day';
-  div.innerHTML = `<h3>Day ${s.day} — ${s.date}</h3><div class="meta">${s.title} • ${s.drive}</div><div class="gas">⛽ ${s.gas || 'Local fill'}</div><div class="notes"><b>POIs:</b> ${s.pois || '—'}<br>${s.notes}</div>`;
+  div.innerHTML = `<h3>Day ${s.day} — ${s.date}</h3><div class="meta">${s.title} • ${s.drive}</div><div class="gas">⛽ ${s.gas || 'Local fill'}</div><div class="notes"><b>POIs:</b> ${s.pois || '—'}<br>${s.notes}</div><div class="details"><b>Points of Interest:</b> ${s.pois || '—'}<br><b>Notes:</b> ${s.notes}</div>`;
   div.onclick = () => { goToDay(i); if (window.innerWidth < 768) closeSheet(); };
   sidebar.appendChild(div);
 });
@@ -173,6 +176,20 @@ function goToDay(index) {
 }
 document.getElementById('prevBtn').onclick = () => goToDay(currentIndex - 1);
 document.getElementById('nextBtn').onclick = () => goToDay(currentIndex + 1);
+
+const viewSections = document.getElementById('viewSections');
+const viewDetails = document.getElementById('viewDetails');
+viewSections.onclick = () => {
+  viewSections.classList.add('active');
+  viewDetails.classList.remove('active');
+  document.querySelectorAll('.day').forEach(el => el.classList.remove('show-details'));
+};
+viewDetails.onclick = () => {
+  viewDetails.classList.add('active');
+  viewSections.classList.remove('active');
+  document.querySelectorAll('.day').forEach(el => el.classList.add('show-details'));
+};
+
 const sheet = document.getElementById('sheet');
 const toggleBtn = document.getElementById('toggleBtn');
 function openSheet() { sheet.classList.add('open'); toggleBtn.textContent = 'Close Details'; }
