@@ -93,65 +93,69 @@
 <script>
 const stops = [
   {day:1, date:"Fri Jun 11", title:"Lebanon, TN → Independence, MO", lat:36.208, lng:-86.291, type:"outbound", drive:"~7 hrs / 450 mi", gas:"Fill in Paducah KY or Cape Girardeau MO.", pois:"National Frontier Trails Museum (Independence).", notes:"Start from home in Lebanon, TN.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Chimney_Rock%2C_Nebraska.jpg/640px-Chimney_Rock%2C_Nebraska.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Chimney_Rock_NE.jpg/640px-Chimney_Rock_NE.jpg"
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=640&q=80",
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80"
   ]},
   {day:2, date:"Sat Jun 12", title:"Independence → Western Kansas / North Platte", lat:39.091, lng:-94.416, type:"outbound", drive:"~8 hrs / 500+ mi", gas:"QuikTrip / Casey’s in Kansas.", pois:"Platte River corridor.", notes:"Kansas plains.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Chimney_Rock_NE.jpg/640px-Chimney_Rock_NE.jpg"
+    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=640&q=80",
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=640&q=80"
   ]},
   {day:3, date:"Sun Jun 13", title:"Chimney Rock & Scotts Bluff", lat:41.704, lng:-103.348, type:"outbound", drive:"~6–7 hrs", gas:"Fill in North Platte or Bridgeport.", pois:"Chimney Rock & Scotts Bluff National Monument.", notes:"Iconic Oregon Trail day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Chimney_Rock_NE.jpg/640px-Chimney_Rock_NE.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Chimney_Rock%2C_Nebraska.jpg/640px-Chimney_Rock%2C_Nebraska.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/3/3a/ScottsBluff_National_Monument.jpg"
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=640&q=80",
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80",
+    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=640&q=80"
   ]},
   {day:4, date:"Mon Jun 14", title:"Fort Laramie area", lat:42.209, lng:-104.536, type:"outbound", drive:"~2–3 hrs", gas:"Fill in Scottsbluff.", pois:"Fort Laramie National Historic Site.", notes:"Short drive — spend time at the fort.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/2/23/Fort_Laramie_NHS-Gate.jpg"
+    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=640&q=80"
   ]},
   {day:5, date:"Tue Jun 15", title:"Casper / Independence Rock", lat:42.494, lng:-107.133, type:"outbound", drive:"~4–5 hrs", gas:"Fill in Casper.", pois:"Independence Rock.", notes:"Arrive with buffer.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Independence_Rock%2C_Wyoming%2C_USA%2C_July_2015.jpg/640px-Independence_Rock%2C_Wyoming%2C_USA%2C_July_2015.jpg"
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=640&q=80",
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80"
   ]},
   {day:6, date:"Wed Jun 16", title:"Wyoming → Eastern Idaho / Montana", lat:45.0, lng:-111.0, type:"outbound", drive:"7–9 hrs", gas:"Fill in Casper or Rock Springs.", pois:"Open country.", notes:"Longest outbound drive.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Independence_Rock%2C_Wyoming%2C_USA%2C_July_2015.jpg/640px-Independence_Rock%2C_Wyoming%2C_USA%2C_July_2015.jpg"
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=640&q=80"
   ]},
   {day:7, date:"Thu Jun 17", title:"Arrive Poulsbo, WA", lat:47.736, lng:-122.647, type:"wedding", drive:"6–8 hrs", gas:"Fill in Spokane or Moses Lake.", pois:"Kitsap Peninsula.", notes:"Arrive with buffer days.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg/640px-Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=640&q=80"
   ]},
   {day:8, date:"Fri Jun 18", title:"Buffer day — Poulsbo", lat:47.736, lng:-122.647, type:"wedding", drive:"0", gas:"Local fill.", pois:"Waterfront, parks.", notes:"Rest and prep.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg/640px-Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=640&q=80"
   ]},
   {day:9, date:"Sat Jun 19", title:"Wedding Day — Poulsbo", lat:47.736, lng:-122.647, type:"wedding", drive:"0", gas:"—", pois:"Wedding venue.", notes:"Celebration day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg/640px-Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
+    "https://images.unsplash.com/photo-1519741497674-611481863552?w=640&q=80"
   ]},
   {day:10, date:"Sun Jun 20", title:"Hurricane Ridge (Olympic NP)", lat:47.971, lng:-123.498, type:"olympic", drive:"1.5–2.5 hrs", gas:"Fill in Port Angeles.", pois:"Hurricane Ridge.", notes:"Alpine views.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg/640px-Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Hurricane_Ridge_at_Olympic_National_Park_in_Washington_1.jpg/640px-Hurricane_Ridge_at_Olympic_National_Park_in_Washington_1.jpg"
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=640&q=80",
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80"
   ]},
   {day:11, date:"Mon Jun 21", title:"Hoh Rain Forest", lat:47.860, lng:-123.935, type:"olympic", drive:"2–3 hrs", gas:"Fill in Forks.", pois:"Hall of Mosses Trail.", notes:"Temperate rainforest.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Hall_of_Mosses%2C_Hoh_Rainforest%2C_Olympic_National_Park%2C_Washington_%282015%29.jpg/640px-Hall_of_Mosses%2C_Hoh_Rainforest%2C_Olympic_National_Park%2C_Washington_%282015%29.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Hoh_Rain_Forest_-_54019902515.jpg/640px-Hoh_Rain_Forest_-_54019902515.jpg"
+    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=640&q=80",
+    "https://images.unsplash.com/photo-1511497584788-876760111969?w=640&q=80"
   ]},
   {day:12, date:"Tue Jun 22", title:"Olympic Coast", lat:47.60, lng:-124.37, type:"olympic", drive:"light", gas:"Fill in Forks.", pois:"Kalaloch / Ruby Beach.", notes:"Beach day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Hall_of_Mosses%2C_Hoh_Rainforest%2C_Olympic_National_Park%2C_Washington_%282015%29.jpg/640px-Hall_of_Mosses%2C_Hoh_Rainforest%2C_Olympic_National_Park%2C_Washington_%282015%29.jpg"
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=640&q=80",
+    "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=640&q=80"
   ]},
   {day:13, date:"Wed Jun 23", title:"Olympic → Eastern WA / Idaho", lat:46.5, lng:-116.5, type:"return", drive:"7–9 hrs", gas:"Fill in Port Angeles then Spokane.", pois:"I-90 corridor.", notes:"First long return day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg/640px-Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=640&q=80"
   ]},
   {day:14, date:"Thu Jun 24", title:"Grand Teton NP", lat:43.90, lng:-110.67, type:"return", drive:"6–8 hrs", gas:"Fill in Idaho Falls or Jackson.", pois:"Jackson Lake, Colter Bay.", notes:"First look at the Tetons.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Tetons_Jackson_Lake.JPG/640px-Tetons_Jackson_Lake.JPG",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Jackson_Lake.jpg/640px-Jackson_Lake.jpg"
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80",
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=640&q=80"
   ]},
   {day:15, date:"Fri Jun 25", title:"Full day Grand Teton", lat:43.76, lng:-110.73, type:"return", drive:"light", gas:"Top off in Jackson.", pois:"Jenny Lake.", notes:"Best family walks.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Tetons_Jackson_Lake.JPG/640px-Tetons_Jackson_Lake.JPG",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Jackson_Lake.jpg/640px-Jackson_Lake.jpg"
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80",
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=640&q=80"
   ]},
   {day:16, date:"Sat Jun 26", title:"Grand Teton → Rocky Mountain NP", lat:40.34, lng:-105.68, type:"return", drive:"7–9 hrs", gas:"Fill in Jackson then Laramie.", pois:"Wyoming high country.", notes:"Arrive Estes Park area.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Tetons_Jackson_Lake.JPG/640px-Tetons_Jackson_Lake.JPG"
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=640&q=80"
   ]},
   {day:17, date:"Sun Jun 27", title:"Rocky Mountain NP", lat:40.34, lng:-105.68, type:"return", drive:"light", gas:"Fill in Estes Park.", pois:"Trail Ridge Road.", notes:"High-elevation day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Tetons_Jackson_Lake.JPG/640px-Tetons_Jackson_Lake.JPG"
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=640&q=80",
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80"
   ]},
   {day:18, date:"Mon Jun 28", title:"RMNP → Lebanon, TN", lat:36.208, lng:-86.291, type:"return", drive:"Long day or split", gas:"Fill in Denver then KS/MO.", pois:"I-70 or I-40.", notes:"Final drive home.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Tetons_Jackson_Lake.JPG/640px-Tetons_Jackson_Lake.JPG"
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=640&q=80"
   ]}
 ];
 const map = L.map('map', { zoomControl: true, attributionControl: false }).setView([42.5, -105], 4);
