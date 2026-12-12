@@ -12,74 +12,80 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background: #0f1419; color: #e7e9ea; }
   #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; }
-  .top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 1100; background: rgba(15,20,25,0.92); backdrop-filter: blur(12px); padding: 12px 16px 10px; border-bottom: 1px solid #2f3336; }
-  .top-bar h1 { margin: 0; font-size: 1.15rem; font-weight: 600; }
-  .top-bar .sub { font-size: 0.75rem; color: #8b98a5; margin-top: 2px; }
-  .nav-arrows { position: absolute; bottom: 80px; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; padding: 0 16px; pointer-events: none; }
-  .nav-arrows button { pointer-events: auto; background: rgba(26,35,50,0.95); color: white; border: none; border-radius: 50%; width: 52px; height: 52px; font-size: 1.6rem; box-shadow: 0 4px 12px rgba(0,0,0,0.4); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 1100; background: rgba(15,20,25,0.95); backdrop-filter: blur(12px); padding: 10px 16px 8px; border-bottom: 1px solid #2f3336; }
+  .top-bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .progress-bar { height: 3px; background: #2f3336; margin-top: 6px; border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #1d9bf0; width: 0%; transition: width 0.3s; }
+  .nav-arrows { position: absolute; bottom: 90px; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; padding: 0 12px; pointer-events: none; }
+  .nav-arrows button { pointer-events: auto; background: rgba(26,35,50,0.95); color: white; border: none; border-radius: 50%; width: 48px; height: 48px; font-size: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.4); cursor: pointer; }
   .nav-arrows button:active { background: #1d9bf0; }
-  .nav-arrows button:disabled { opacity: 0.4; cursor: default; }
-  .stage-label { position: absolute; bottom: 140px; left: 50%; transform: translateX(-50%); z-index: 900; background: rgba(26,35,50,0.95); color: white; padding: 4px 12px; border-radius: 16px; font-size: 0.75rem; font-weight: 600; pointer-events: none; white-space: nowrap; max-width: 80%; overflow: hidden; text-overflow: ellipsis; }
-  .sheet { position: absolute; bottom: 0; left: 0; right: 0; z-index: 1050; background: #15202b; border-radius: 16px 16px 0 0; max-height: 75vh; transform: translateY(100%); transition: transform 0.3s ease; box-shadow: 0 -4px 24px rgba(0,0,0,0.5); display: flex; flex-direction: column; }
+  .nav-arrows button:disabled { opacity: 0.35; }
+  .stage-label { position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); z-index: 950; background: rgba(26,35,50,0.95); color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; max-width: 85%; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .sheet { position: absolute; bottom: 0; left: 0; right: 0; z-index: 1050; background: #15202b; border-radius: 16px 16px 0 0; max-height: 70vh; transform: translateY(100%); transition: transform 0.3s ease; box-shadow: 0 -4px 24px rgba(0,0,0,0.5); display: flex; flex-direction: column; }
   .sheet.open { transform: translateY(0); }
-  .sheet-handle { width: 40px; height: 4px; background: #3a4552; border-radius: 2px; margin: 10px auto 6px; }
-  .sheet-header { padding: 4px 16px 10px; border-bottom: 1px solid #2f3336; position: relative; z-index: 1051; }
-  .sheet-header h2 { margin: 0; font-size: 1.05rem; }
-  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.72rem; color: #8b98a5; margin-top: 6px; }
+  .sheet-handle { width: 40px; height: 4px; background: #3a4552; border-radius: 2px; margin: 10px auto 4px; cursor: pointer; }
+  .sheet-header { padding: 4px 16px 8px; border-bottom: 1px solid #2f3336; }
+  .sheet-header h2 { margin: 0; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
+  .close-x { background: none; border: none; color: #8b98a5; font-size: 1.3rem; cursor: pointer; padding: 4px 8px; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.7rem; color: #8b98a5; margin-top: 4px; }
   .legend span { display: flex; align-items: center; gap: 4px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
   .outbound { background: #1d9bf0; }
   .wedding { background: #f91880; }
   .olympic { background: #00ba7c; }
   .return { background: #ffd400; }
-  .days { flex: 1; overflow-y: auto; padding: 8px 12px 20px; -webkit-overflow-scrolling: touch; }
-  .view-btn { background:#1e2732; color:#cfd9de; border:1px solid #3a4552; border-radius:16px; padding:6px 14px; font-size:0.8rem; cursor:pointer; position: relative; z-index: 1052; }
+  .days { flex: 1; overflow-y: auto; padding: 8px 12px 16px; -webkit-overflow-scrolling: touch; }
+  .view-btn { background:#1e2732; color:#cfd9de; border:1px solid #3a4552; border-radius:14px; padding:5px 12px; font-size:0.75rem; cursor:pointer; }
   .view-btn.active { background:#1d9bf0; color:white; border-color:#1d9bf0; }
-  .day { background: #1e2732; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; border-left: 4px solid #1d9bf0; }
+  .day { background: #1e2732; border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; border-left: 4px solid #1d9bf0; }
   .day.active { border-left-color: #f91880; background: #2a1f2e; }
-  .day h3 { margin: 0 0 4px; font-size: 0.95rem; }
-  .meta { font-size: 0.78rem; color: #8b98a5; }
-  .gas { color: #ffd400; font-size: 0.78rem; margin-top: 4px; }
-  .notes { font-size: 0.82rem; margin-top: 6px; color: #cfd9de; line-height: 1.4; }
-  .details { display: none; font-size: 0.82rem; margin-top: 6px; color: #cfd9de; line-height: 1.4; }
-  .day.show-details .notes { display: none; }
+  .day h3 { margin: 0 0 2px; font-size: 0.9rem; }
+  .meta { font-size: 0.75rem; color: #8b98a5; }
+  .gas { color: #ffd400; font-size: 0.75rem; margin-top: 3px; }
+  .notes { font-size: 0.78rem; margin-top: 4px; color: #cfd9de; }
+  .details { display: none; font-size: 0.78rem; margin-top: 6px; color: #cfd9de; }
   .day.show-details .details { display: block; }
-  .slider { position: relative; margin: 8px 0; border-radius: 8px; overflow: hidden; background: #0f1419; }
-  .slider img { width: 100%; height: 160px; object-fit: cover; display: block; }
-  .slider-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 1rem; cursor: pointer; }
+  .actions { display: flex; gap: 6px; margin-top: 6px; }
+  .action-btn { background: #1e2732; color: #cfd9de; border: 1px solid #3a4552; border-radius: 12px; padding: 4px 10px; font-size: 0.7rem; cursor: pointer; }
+  .action-btn:active { background: #1d9bf0; color: white; }
+  .slider { position: relative; margin: 6px 0; border-radius: 8px; overflow: hidden; background: #0f1419; }
+  .slider img { width: 100%; height: 140px; object-fit: cover; display: block; }
+  .slider-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer; }
   .slider-nav.prev { left: 6px; }
   .slider-nav.next { right: 6px; }
-  .slider-dots { text-align: center; padding: 4px 0; }
-  .slider-dots span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #3a4552; margin: 0 3px; }
+  .slider-caption { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.5); color: white; font-size: 0.7rem; padding: 3px 8px; }
+  .slider-dots { text-align: center; padding: 3px 0; }
+  .slider-dots span { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #3a4552; margin: 0 2px; }
   .slider-dots span.active { background: #1d9bf0; }
-  .toggle-btn { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1100; background: #1d9bf0; color: white; border: none; border-radius: 24px; padding: 12px 24px; font-size: 1rem; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.4); cursor: pointer; }
+  .loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 500; background: rgba(15,20,25,0.9); color: white; padding: 12px 20px; border-radius: 12px; font-size: 0.9rem; }
+  .offline-note { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); z-index: 1000; background: #3a1f1f; color: #ffb4b4; padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; display: none; }
   @media (min-width: 768px) {
-    .sheet { left: auto; width: 380px; max-height: calc(100vh - 40px); bottom: 20px; right: 20px; border-radius: 16px; transform: none; }
+    .sheet { left: auto; width: 360px; max-height: calc(100vh - 40px); bottom: 20px; right: 20px; border-radius: 16px; transform: none; }
     .sheet.open { transform: none; }
-    .toggle-btn { display: none; }
-    .top-bar { right: 400px; }
+    .top-bar { right: 380px; }
   }
 </style>
 </head>
 <body>
 <div id="map"></div>
+<div class="loading" id="loading">Calculating route…</div>
+<div class="offline-note" id="offlineNote">Offline — map needs a connection</div>
 <div class="top-bar">
   <h1>2027 Family Road Trip</h1>
-  <div class="sub">Frontier Pro-4X + Pop-up • Starts & ends Lebanon, TN • Oregon Trail → Poulsbo • Olympic • Grand Teton • RMNP</div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 </div>
-<button class="toggle-btn" id="toggleBtn">Open Details</button>
-<div class="stage-label" id="stageLabel">Day 1</div>
+<div class="stage-label" id="stageLabel">Day 1 of 18</div>
 <div class="nav-arrows">
   <button id="prevBtn" disabled>‹</button>
   <button id="nextBtn">›</button>
 </div>
 <div class="sheet" id="sheet">
-  <div class="sheet-handle"></div>
+  <div class="sheet-handle" id="sheetHandle"></div>
   <div class="sheet-header">
-    <h2>Daily Plan</h2>
-    <div style="display:flex; gap:8px; margin:8px 0 4px;">
+    <h2>Daily Plan <button class="close-x" id="closeX">×</button></h2>
+    <div style="display:flex; gap:6px; margin:6px 0 2px;">
       <button id="viewSections" class="view-btn active">Stages</button>
-      <button id="viewDetails" class="view-btn">Details / POIs</button>
+      <button id="viewDetails" class="view-btn">Details</button>
     </div>
     <div class="legend">
       <span><div class="dot outbound"></div> Outbound</span>
@@ -92,61 +98,24 @@
 </div>
 <script>
 const stops = [
-  {day:1, date:"Fri Jun 11", title:"Lebanon, TN → Independence, MO", lat:36.208, lng:-86.291, type:"outbound", drive:"~7 hrs / 450 mi", gas:"Fill in Paducah KY or Cape Girardeau MO.", pois:"National Frontier Trails Museum (Independence).", notes:"Start from home in Lebanon, TN.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Chimney_Rock_NE.jpg"
-  ]},
-  {day:2, date:"Sat Jun 12", title:"Independence → Western Kansas / North Platte", lat:39.091, lng:-94.416, type:"outbound", drive:"~8 hrs / 500+ mi", gas:"QuikTrip / Casey’s in Kansas.", pois:"Platte River corridor.", notes:"Kansas plains.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Chimney_Rock_NE.jpg"
-  ]},
-  {day:3, date:"Sun Jun 13", title:"Chimney Rock & Scotts Bluff", lat:41.704, lng:-103.348, type:"outbound", drive:"~6–7 hrs", gas:"Fill in North Platte or Bridgeport.", pois:"Chimney Rock & Scotts Bluff National Monument.", notes:"Iconic Oregon Trail day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Chimney_Rock_NE.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/2/23/Fort_Laramie_NHS-Gate.jpg"
-  ]},
-  {day:4, date:"Mon Jun 14", title:"Fort Laramie area", lat:42.209, lng:-104.536, type:"outbound", drive:"~2–3 hrs", gas:"Fill in Scottsbluff.", pois:"Fort Laramie National Historic Site.", notes:"Short drive — spend time at the fort.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/2/23/Fort_Laramie_NHS-Gate.jpg"
-  ]},
-  {day:5, date:"Tue Jun 15", title:"Casper / Independence Rock", lat:42.494, lng:-107.133, type:"outbound", drive:"~4–5 hrs", gas:"Fill in Casper.", pois:"Independence Rock.", notes:"Arrive with buffer.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/a/af/Independence_Rock%2C_Wyoming%2C_USA%2C_July_2015.jpg"
-  ]},
-  {day:6, date:"Wed Jun 16", title:"Wyoming → Eastern Idaho / Montana", lat:45.0, lng:-111.0, type:"outbound", drive:"7–9 hrs", gas:"Fill in Casper or Rock Springs.", pois:"Open country.", notes:"Longest outbound drive.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/a/af/Independence_Rock%2C_Wyoming%2C_USA%2C_July_2015.jpg"
-  ]},
-  {day:7, date:"Thu Jun 17", title:"Arrive Poulsbo, WA", lat:47.736, lng:-122.647, type:"wedding", drive:"6–8 hrs", gas:"Fill in Spokane or Moses Lake.", pois:"Kitsap Peninsula.", notes:"Arrive with buffer days.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
-  ]},
-  {day:8, date:"Fri Jun 18", title:"Buffer day — Poulsbo", lat:47.736, lng:-122.647, type:"wedding", drive:"0", gas:"Local fill.", pois:"Waterfront, parks.", notes:"Rest and prep.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
-  ]},
-  {day:9, date:"Sat Jun 19", title:"Wedding Day — Poulsbo", lat:47.736, lng:-122.647, type:"wedding", drive:"0", gas:"—", pois:"Wedding venue.", notes:"Celebration day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
-  ]},
-  {day:10, date:"Sun Jun 20", title:"Hurricane Ridge (Olympic NP)", lat:47.971, lng:-123.498, type:"olympic", drive:"1.5–2.5 hrs", gas:"Fill in Port Angeles.", pois:"Hurricane Ridge.", notes:"Alpine views.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
-  ]},
-  {day:11, date:"Mon Jun 21", title:"Hoh Rain Forest", lat:47.860, lng:-123.935, type:"olympic", drive:"2–3 hrs", gas:"Fill in Forks.", pois:"Hall of Mosses Trail.", notes:"Temperate rainforest.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/1/13/Hall_of_Mosses%2C_Hoh_Rainforest%2C_Olympic_National_Park%2C_Washington_%282015%29.jpg"
-  ]},
-  {day:12, date:"Tue Jun 22", title:"Olympic Coast", lat:47.60, lng:-124.37, type:"olympic", drive:"light", gas:"Fill in Forks.", pois:"Kalaloch / Ruby Beach.", notes:"Beach day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/1/13/Hall_of_Mosses%2C_Hoh_Rainforest%2C_Olympic_National_Park%2C_Washington_%282015%29.jpg"
-  ]},
-  {day:13, date:"Wed Jun 23", title:"Olympic → Eastern WA / Idaho", lat:46.5, lng:-116.5, type:"return", drive:"7–9 hrs", gas:"Fill in Port Angeles then Spokane.", pois:"I-90 corridor.", notes:"First long return day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"
-  ]},
-  {day:14, date:"Thu Jun 24", title:"Grand Teton NP", lat:43.90, lng:-110.67, type:"return", drive:"6–8 hrs", gas:"Fill in Idaho Falls or Jackson.", pois:"Jackson Lake, Colter Bay.", notes:"First look at the Tetons.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Tetons_Jackson_Lake.JPG"
-  ]},
-  {day:15, date:"Fri Jun 25", title:"Full day Grand Teton", lat:43.76, lng:-110.73, type:"return", drive:"light", gas:"Top off in Jackson.", pois:"Jenny Lake.", notes:"Best family walks.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Tetons_Jackson_Lake.JPG"
-  ]},
-  {day:16, date:"Sat Jun 26", title:"Grand Teton → Rocky Mountain NP", lat:40.34, lng:-105.68, type:"return", drive:"7–9 hrs", gas:"Fill in Jackson then Laramie.", pois:"Wyoming high country.", notes:"Arrive Estes Park area.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Tetons_Jackson_Lake.JPG"
-  ]},
-  {day:17, date:"Sun Jun 27", title:"Rocky Mountain NP", lat:40.34, lng:-105.68, type:"return", drive:"light", gas:"Fill in Estes Park.", pois:"Trail Ridge Road.", notes:"High-elevation day.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Tetons_Jackson_Lake.JPG"
-  ]},
-  {day:18, date:"Mon Jun 28", title:"RMNP → Lebanon, TN", lat:36.208, lng:-86.291, type:"return", drive:"Long day or split", gas:"Fill in Denver then KS/MO.", pois:"I-70 or I-40.", notes:"Final drive home.", images:[
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Chimney_Rock_NE.jpg"
-  ]}
+  {day:1, date:"Fri Jun 11", title:"Lebanon, TN → Independence, MO", lat:36.208, lng:-86.291, type:"outbound", drive:"~7 hrs / 450 mi", gas:"Paducah KY or Cape Girardeau MO", pois:"National Frontier Trails Museum", notes:"Start from home in Lebanon, TN.", images:["https://upload.wikimedia.org/wikipedia/commons/b/b6/Chimney_Rock_NE.jpg"], captions:["Independence area"]},
+  {day:2, date:"Sat Jun 12", title:"Independence → Western Kansas / North Platte", lat:39.091, lng:-94.416, type:"outbound", drive:"~8 hrs / 500+ mi", gas:"QuikTrip / Casey’s in Kansas", pois:"Platte River corridor", notes:"Kansas plains.", images:["https://upload.wikimedia.org/wikipedia/commons/b/b6/Chimney_Rock_NE.jpg"], captions:["Kansas plains"]},
+  {day:3, date:"Sun Jun 13", title:"Chimney Rock & Scotts Bluff", lat:41.704, lng:-103.348, type:"outbound", drive:"~6–7 hrs", gas:"North Platte or Bridgeport", pois:"Chimney Rock & Scotts Bluff", notes:"Iconic Oregon Trail day.", images:["https://upload.wikimedia.org/wikipedia/commons/b/b6/Chimney_Rock_NE.jpg"], captions:["Chimney Rock"]},
+  {day:4, date:"Mon Jun 14", title:"Fort Laramie area", lat:42.209, lng:-104.536, type:"outbound", drive:"~2–3 hrs", gas:"Scottsbluff", pois:"Fort Laramie National Historic Site", notes:"Short drive — spend time at the fort.", images:["https://upload.wikimedia.org/wikipedia/commons/2/23/Fort_Laramie_NHS-Gate.jpg"], captions:["Fort Laramie"]},
+  {day:5, date:"Tue Jun 15", title:"Casper / Independence Rock", lat:42.494, lng:-107.133, type:"outbound", drive:"~4–5 hrs", gas:"Casper", pois:"Independence Rock", notes:"Arrive with buffer.", images:["https://upload.wikimedia.org/wikipedia/commons/a/af/Independence_Rock%2C_Wyoming%2C_USA%2C_July_2015.jpg"], captions:["Independence Rock"]},
+  {day:6, date:"Wed Jun 16", title:"Wyoming → Eastern Idaho / Montana", lat:45.0, lng:-111.0, type:"outbound", drive:"7–9 hrs", gas:"Casper or Rock Springs", pois:"Open country", notes:"Longest outbound drive.", images:["https://upload.wikimedia.org/wikipedia/commons/a/af/Independence_Rock%2C_Wyoming%2C_USA%2C_July_2015.jpg"], captions:["Wyoming country"]},
+  {day:7, date:"Thu Jun 17", title:"Arrive Poulsbo, WA", lat:47.736, lng:-122.647, type:"wedding", drive:"6–8 hrs", gas:"Spokane or Moses Lake", pois:"Kitsap Peninsula", notes:"Arrive with buffer days.", images:["https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"], captions:["Kitsap area"]},
+  {day:8, date:"Fri Jun 18", title:"Buffer day — Poulsbo", lat:47.736, lng:-122.647, type:"wedding", drive:"0", gas:"Local", pois:"Waterfront, parks", notes:"Rest and prep.", images:["https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"], captions:["Poulsbo"]},
+  {day:9, date:"Sat Jun 19", title:"Wedding Day — Poulsbo", lat:47.736, lng:-122.647, type:"wedding", drive:"0", gas:"—", pois:"Wedding venue", notes:"Celebration day.", images:["https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"], captions:["Wedding day"]},
+  {day:10, date:"Sun Jun 20", title:"Hurricane Ridge (Olympic NP)", lat:47.971, lng:-123.498, type:"olympic", drive:"1.5–2.5 hrs", gas:"Port Angeles", pois:"Hurricane Ridge", notes:"Alpine views.", images:["https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"], captions:["Hurricane Ridge"]},
+  {day:11, date:"Mon Jun 21", title:"Hoh Rain Forest", lat:47.860, lng:-123.935, type:"olympic", drive:"2–3 hrs", gas:"Forks", pois:"Hall of Mosses Trail", notes:"Temperate rainforest.", images:["https://upload.wikimedia.org/wikipedia/commons/1/13/Hall_of_Mosses%2C_Hoh_Rainforest%2C_Olympic_National_Park%2C_Washington_%282015%29.jpg"], captions:["Hoh Rain Forest"]},
+  {day:12, date:"Tue Jun 22", title:"Olympic Coast", lat:47.60, lng:-124.37, type:"olympic", drive:"light", gas:"Forks", pois:"Kalaloch / Ruby Beach", notes:"Beach day.", images:["https://upload.wikimedia.org/wikipedia/commons/1/13/Hall_of_Mosses%2C_Hoh_Rainforest%2C_Olympic_National_Park%2C_Washington_%282015%29.jpg"], captions:["Olympic Coast"]},
+  {day:13, date:"Wed Jun 23", title:"Olympic → Eastern WA / Idaho", lat:46.5, lng:-116.5, type:"return", drive:"7–9 hrs", gas:"Port Angeles then Spokane", pois:"I-90 corridor", notes:"First long return day.", images:["https://upload.wikimedia.org/wikipedia/commons/8/87/Hurricane_Ridge_-_Olympic_National_Park%2C_Washington.jpg"], captions:["Return east"]},
+  {day:14, date:"Thu Jun 24", title:"Grand Teton NP", lat:43.90, lng:-110.67, type:"return", drive:"6–8 hrs", gas:"Idaho Falls or Jackson", pois:"Jackson Lake, Colter Bay", notes:"First look at the Tetons.", images:["https://upload.wikimedia.org/wikipedia/commons/f/f1/Tetons_Jackson_Lake.JPG"], captions:["Grand Teton"]},
+  {day:15, date:"Fri Jun 25", title:"Full day Grand Teton", lat:43.76, lng:-110.73, type:"return", drive:"light", gas:"Jackson", pois:"Jenny Lake", notes:"Best family walks.", images:["https://upload.wikimedia.org/wikipedia/commons/f/f1/Tetons_Jackson_Lake.JPG"], captions:["Jenny Lake"]},
+  {day:16, date:"Sat Jun 26", title:"Grand Teton → Rocky Mountain NP", lat:40.34, lng:-105.68, type:"return", drive:"7–9 hrs", gas:"Jackson then Laramie", pois:"Wyoming high country", notes:"Arrive Estes Park area.", images:["https://upload.wikimedia.org/wikipedia/commons/f/f1/Tetons_Jackson_Lake.JPG"], captions:["Toward RMNP"]},
+  {day:17, date:"Sun Jun 27", title:"Rocky Mountain NP", lat:40.34, lng:-105.68, type:"return", drive:"light", gas:"Estes Park", pois:"Trail Ridge Road", notes:"High-elevation day.", images:["https://upload.wikimedia.org/wikipedia/commons/f/f1/Tetons_Jackson_Lake.JPG"], captions:["Rocky Mountain NP"]},
+  {day:18, date:"Mon Jun 28", title:"RMNP → Lebanon, TN", lat:36.208, lng:-86.291, type:"return", drive:"Long day or split", gas:"Denver then KS/MO", pois:"I-70 or I-40", notes:"Final drive home.", images:["https://upload.wikimedia.org/wikipedia/commons/b/b6/Chimney_Rock_NE.jpg"], captions:["Heading home"]}
 ];
 const map = L.map('map', { zoomControl: true, attributionControl: false }).setView([42.5, -105], 4);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
@@ -155,10 +124,10 @@ const markers = [];
 const latlngs = [];
 stops.forEach((s, i) => {
   latlngs.push([s.lat, s.lng]);
-  const marker = L.circleMarker([s.lat, s.lng], { radius: 9, fillColor: colors[s.type], color:'#fff', weight:2, fillOpacity:0.95 }).addTo(map);
+  const marker = L.circleMarker([s.lat, s.lng], { radius: 8, fillColor: colors[s.type], color:'#fff', weight:2, fillOpacity:0.95 }).addTo(map);
   let popup = `<b>Day ${s.day}: ${s.title}</b><br><i>${s.date}</i><br><b>Drive:</b> ${s.drive}<br><b>Gas:</b> ${s.gas}<br><b>POIs:</b> ${s.pois}<br>${s.notes}`;
   if (s.images && s.images[0]) popup += `<br><img style="width:100%;border-radius:6px;margin-top:6px" src="${s.images[0]}" alt="">`;
-  marker.bindPopup(popup, { maxWidth: 280 });
+  marker.bindPopup(popup, { maxWidth: 260 });
   marker.on('click', () => goToDay(i));
   markers.push(marker);
 });
@@ -176,6 +145,7 @@ const control = L.Routing.control({
   router: L.Routing.osrmv1({ serviceUrl: 'https://router.project-osrm.org/route/v1' })
 }).addTo(map);
 control.on('routesfound', function(e) {
+  document.getElementById('loading').style.display = 'none';
   const route = e.routes[0];
   segmentLines.forEach(line => map.removeLayer(line));
   segmentLines = [];
@@ -192,6 +162,10 @@ control.on('routesfound', function(e) {
     }
   }
 });
+setTimeout(() => { if (document.getElementById('loading').style.display !== 'none') document.getElementById('loading').textContent = 'Route loading…'; }, 8000);
+if (!navigator.onLine) document.getElementById('offlineNote').style.display = 'block';
+window.addEventListener('online', () => document.getElementById('offlineNote').style.display = 'none');
+window.addEventListener('offline', () => document.getElementById('offlineNote').style.display = 'block');
 const sidebar = document.getElementById('sidebar');
 stops.forEach((s, i) => {
   const div = document.createElement('div');
@@ -199,14 +173,18 @@ stops.forEach((s, i) => {
   let sliderHtml = '';
   if (s.images && s.images.length) {
     const id = 'slider-' + i;
+    const cap = s.captions && s.captions[0] ? s.captions[0] : '';
     sliderHtml = `<div class="slider" id="${id}">
       <img src="${s.images[0]}" alt="" data-idx="0" onerror="this.style.display='none'">
       ${s.images.length > 1 ? `<button class="slider-nav prev" onclick="slide(${i},-1)">‹</button><button class="slider-nav next" onclick="slide(${i},1)">›</button>` : ''}
+      ${cap ? `<div class="slider-caption">${cap}</div>` : ''}
       <div class="slider-dots">${s.images.map((_,j)=>`<span class="${j===0?'active':''}"></span>`).join('')}</div>
     </div>`;
   }
-  div.innerHTML = `<h3>Day ${s.day} — ${s.date}</h3><div class="meta">${s.title} • ${s.drive}</div><div class="gas">⛽ ${s.gas || 'Local fill'}</div><div class="notes"><b>POIs:</b> ${s.pois || '—'}<br>${s.notes}</div><div class="details"><b>Points of Interest:</b> ${s.pois || '—'}<br><b>Notes:</b> ${s.notes}${sliderHtml}</div>`;
-  div.onclick = (e) => { if (e.target.closest('.slider')) return; goToDay(i); if (window.innerWidth < 768) closeSheet(); };
+  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
+  const gasUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.gas + ' gas station')}`;
+  div.innerHTML = `<h3>Day ${s.day} — ${s.date}</h3><div class="meta">${s.title} • ${s.drive}</div><div class="gas">⛽ ${s.gas}</div><div class="notes">${s.notes}</div><div class="details"><b>POIs:</b> ${s.pois || '—'}${sliderHtml}<div class="actions"><a class="action-btn" href="${mapsUrl}" target="_blank">Directions</a><a class="action-btn" href="${gasUrl}" target="_blank">Gas</a><button class="action-btn" onclick="shareStage(${i})">Share</button></div></div>`;
+  div.onclick = (e) => { if (e.target.closest('.slider') || e.target.closest('.actions')) return; goToDay(i); if (window.innerWidth < 768) closeSheet(); };
   sidebar.appendChild(div);
 });
 window.slide = function(dayIdx, dir) {
@@ -218,12 +196,23 @@ window.slide = function(dayIdx, dir) {
   idx = (idx + dir + s.images.length) % s.images.length;
   img.src = s.images[idx];
   img.dataset.idx = idx;
+  const cap = slider.querySelector('.slider-caption');
+  if (cap && s.captions) cap.textContent = s.captions[idx] || '';
   const dots = slider.querySelectorAll('.slider-dots span');
   dots.forEach((d,j) => d.classList.toggle('active', j===idx));
 };
+window.shareStage = function(i) {
+  const s = stops[i];
+  const text = `Day ${s.day}: ${s.title}\n${s.date}\nDrive: ${s.drive}\nGas: ${s.gas}\nPOIs: ${s.pois}`;
+  if (navigator.share) navigator.share({ title: s.title, text });
+  else navigator.clipboard.writeText(text).then(() => alert('Copied stage details'));
+};
 let currentIndex = 0;
 function highlightDay(index) {
-  document.querySelectorAll('.day').forEach((el, i) => el.classList.toggle('active', i === index));
+  document.querySelectorAll('.day').forEach((el, i) => {
+    el.classList.toggle('active', i === index);
+    el.classList.toggle('show-details', i === index && document.getElementById('viewDetails').classList.contains('active'));
+  });
   const segIndex = Math.max(0, index);
   segmentLines.forEach((line, i) => {
     if (i === segIndex) { line.setStyle({ color: '#f91880', weight: 8, opacity: 1 }); line.bringToFront(); }
@@ -231,6 +220,7 @@ function highlightDay(index) {
   });
   if (segmentLines[segIndex]) map.fitBounds(segmentLines[segIndex].getBounds().pad(0.3));
   else map.setView([stops[index].lat, stops[index].lng], 7);
+  document.getElementById('progressFill').style.width = ((index + 1) / stops.length * 100) + '%';
 }
 function goToDay(index) {
   if (index < 0 || index >= stops.length) return;
@@ -239,10 +229,11 @@ function goToDay(index) {
   markers[index].closePopup();
   document.getElementById('prevBtn').disabled = index === 0;
   document.getElementById('nextBtn').disabled = index === stops.length - 1;
-  document.getElementById('stageLabel').textContent = `Day ${stops[index].day}: ${stops[index].title}`;
+  document.getElementById('stageLabel').textContent = `Day ${stops[index].day} of ${stops.length}: ${stops[index].title}`;
 }
 document.getElementById('prevBtn').onclick = () => goToDay(currentIndex - 1);
 document.getElementById('nextBtn').onclick = () => goToDay(currentIndex + 1);
+document.getElementById('stageLabel').onclick = () => openSheet();
 const viewSections = document.getElementById('viewSections');
 const viewDetails = document.getElementById('viewDetails');
 viewSections.onclick = () => {
@@ -253,16 +244,16 @@ viewSections.onclick = () => {
 viewDetails.onclick = () => {
   viewDetails.classList.add('active');
   viewSections.classList.remove('active');
-  document.querySelectorAll('.day').forEach(el => el.classList.add('show-details'));
+  document.querySelectorAll('.day').forEach((el, i) => el.classList.toggle('show-details', i === currentIndex));
 };
 const sheet = document.getElementById('sheet');
-const toggleBtn = document.getElementById('toggleBtn');
-function openSheet() { sheet.classList.add('open'); toggleBtn.textContent = 'Close Details'; }
-function closeSheet() { sheet.classList.remove('open'); toggleBtn.textContent = 'Open Details'; }
-toggleBtn.onclick = () => sheet.classList.contains('open') ? closeSheet() : openSheet();
+function openSheet() { sheet.classList.add('open'); }
+function closeSheet() { sheet.classList.remove('open'); }
+document.getElementById('closeX').onclick = closeSheet;
+document.getElementById('sheetHandle').onclick = closeSheet;
 if (window.innerWidth >= 768) openSheet(); else closeSheet();
 map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
-setTimeout(() => goToDay(0), 1000);
+setTimeout(() => goToDay(0), 600);
 </script>
 </body>
 </html>
